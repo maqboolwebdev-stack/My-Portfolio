@@ -64,7 +64,8 @@ export const initIconToggle = () => {
     outgoingIcon.animate(
       [
         { opacity: 1, transform: "translateY(0)" },
-        { opacity: 0, transform: "translateY(32px)" },
+        { opacity: 1, transform: "translateY(12px)", offset: 0.2 },
+        { opacity: 0, transform: "translateY(36px)" },
       ],
       animationOptions,
     );
@@ -98,9 +99,13 @@ export const initIconToggle = () => {
           `${bounds.top + bounds.height / 2}px`,
         );
 
-        const transition = document.startViewTransition(() => setTheme(theme));
+        const transition = document.startViewTransition(() => {
+          iconToggle.dataset.transitioning = "true";
+          setTheme(theme);
+        });
         await transition.finished;
       } else {
+        iconToggle.dataset.transitioning = "true";
         setTheme(theme);
 
         if (!reducedMotion) {
@@ -114,6 +119,10 @@ export const initIconToggle = () => {
     } finally {
       themeRoot.style.removeProperty("--theme-origin-x");
       themeRoot.style.removeProperty("--theme-origin-y");
+      if (hoverAnimationSuppressed) {
+        iconToggle.dataset.hoverAnimation = "false";
+      }
+      delete iconToggle.dataset.transitioning;
       iconToggle.disabled = false;
     }
   };
@@ -148,7 +157,6 @@ export const initIconToggle = () => {
 
     if (isPointerOverToggle) {
       hoverAnimationSuppressed = true;
-      iconToggle.dataset.hoverAnimation = "false";
     }
 
     const outgoingIcon = currentTheme === "light" ? moonIcon : sunIcon;
