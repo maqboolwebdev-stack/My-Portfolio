@@ -1,6 +1,6 @@
 :root {
-  --satoshi: "Satoshi", sans-serif;
-  --inter: "Inter", sans-serif;
+  --satoshi: 'Satoshi', sans-serif;
+  --inter: 'Inter', sans-serif;
   --color-ink: #171a22;
   --color-muted: #697386;
   --color-accent: #3563e9;
@@ -48,8 +48,19 @@ body {
 
 .site-brand__mark {
   display: block;
-  width: 48px;
-  height: 32px;
+  width: 3.4rem;
+  height: 2.5rem;
+}
+
+.site-brand__mark > g path,
+.site-brand__mark > path {
+  transition: all 0.3s ease;
+}
+
+.site-brand:hover .site-brand__mark > g path,
+.site-brand:hover .site-brand__mark > path {
+  fill: url(#blue-gradient);
+  stroke: url(#blue-gradient);
 }
 
 .primary-navigation {
@@ -112,11 +123,11 @@ body {
 }
 
 .icon-toggle__symbol--moon,
-.icon-toggle[aria-pressed="true"] .icon-toggle__symbol--sun {
+.icon-toggle[aria-pressed='true'] .icon-toggle__symbol--sun {
   display: none;
 }
 
-.icon-toggle[aria-pressed="true"] .icon-toggle__symbol--moon {
+.icon-toggle[aria-pressed='true'] .icon-toggle__symbol--moon {
   display: block;
 }
 
@@ -129,7 +140,11 @@ body {
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 42%, rgb(255 255 255 / 92%), transparent 58%),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgb(255 255 255 / 92%),
+      transparent 58%
+    ),
     linear-gradient(135deg, #f8faff 0%, #edf2fb 100%);
 }
 
@@ -170,7 +185,7 @@ body {
   width: 22px;
   height: 1px;
   background: currentColor;
-  content: "";
+  content: '';
 }
 
 .hero-content__title {

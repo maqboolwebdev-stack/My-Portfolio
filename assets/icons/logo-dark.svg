@@ -9,9 +9,9 @@
 
 
   <g mask="url(#cut-v2)">
-    <path d="M 30 22 L 78 138 L 128 36 L 111 36 L 78 104 L 47 22 Z" fill="#161616" stroke="#000000" stroke-width="3.5" stroke-linejoin="miter" />
+    <path d="M 30 22 L 78 138 L 128 36 L 111 36 L 78 104 L 47 22 Z" fill="none" stroke="#000000" stroke-width="3.5" stroke-linejoin="miter" />
   </g>
 
 
-  <path d="M 105 22 L 138 138 L 195 22 L 178 22 L 138 104 L 121 44 Z" fill="#161616" stroke="#000000" stroke-width="3.5" stroke-linejoin="miter" />
+  <path d="M 105 22 L 138 138 L 195 22 L 178 22 L 138 104 L 121 44 Z" fill="none" stroke="#000000" stroke-width="3.5" stroke-linejoin="miter" />
 </svg>
