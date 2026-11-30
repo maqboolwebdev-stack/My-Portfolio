@@ -1,5 +1,8 @@
 :root {
   color-scheme: light;
+  --satoshi: 'Satoshi', sans-serif;
+  --inter: 'Inter', sans-serif;
+  --content-width: 1160px;
   --color-ink: #1c2635;
   --color-muted: #66758a;
   --color-accent: #3563e9;
@@ -55,4 +58,3 @@
   --particle-outline-stroke: #717985;
   --color-attractor-background: #11151d;
 }
-

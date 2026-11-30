@@ -1,12 +1,6 @@
 @import url('./variables.css');
 @import url('./media.css');
 
-:root {
-  --satoshi: 'Satoshi', sans-serif;
-  --inter: 'Inter', sans-serif;
-  --content-width: 1160px;
-}
-
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -89,6 +83,7 @@ body {
 }
 
 .icon-toggle {
+  position: relative;
   display: grid;
   width: 40px;
   height: 40px;
@@ -98,6 +93,7 @@ body {
   border: 1px solid var(--color-control-border);
   border-radius: 50%;
   background: var(--color-control-background);
+  overflow: hidden;
   color: inherit;
   cursor: pointer;
   transition:
@@ -117,21 +113,72 @@ body {
 }
 
 .icon-toggle__symbol {
-  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 23px;
   height: 23px;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(0);
 }
 
-.icon-toggle__symbol--sun {
-  display: none;
-}
-
-.icon-toggle[aria-pressed='true'] .icon-toggle__symbol--moon {
-  display: none;
-}
-
+.icon-toggle:not([aria-pressed='true']) .icon-toggle__symbol--moon,
 .icon-toggle[aria-pressed='true'] .icon-toggle__symbol--sun {
-  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.moon-stars {
+  fill: var(--color-accent);
+  opacity: 0;
+  transform: scale(0.65);
+  transform-origin: center;
+  transition:
+    opacity 200ms ease,
+    transform 260ms ease;
+}
+
+.icon-toggle[data-hover-animation='true'][aria-pressed='false']
+  .moon-stars {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.icon-toggle[data-hover-animation='true'][aria-pressed='true']
+  .icon-toggle__symbol--sun {
+  animation: sun-spin 8s linear infinite;
+}
+
+.icon-toggle[data-hover-animation='true']:not([aria-pressed='true'])
+  .icon-toggle__symbol--moon {
+  animation: moon-sway 3s ease-in-out infinite;
+}
+
+@keyframes sun-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes moon-sway {
+  0%,
+  100% {
+    rotate: -10deg;
+    translate: 0 0;
+  }
+
+  50% {
+    rotate: 10deg;
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-toggle__symbol {
+    animation: none !important;
+  }
 }
 
 .hero {
