@@ -12,8 +12,8 @@ const initializeMatterBackground = async () => {
   const hero = canvasHost.closest(".hero");
 
   const PARTICLE_COUNT = 60;
-  const ATTRACTOR_RADIUS = 50;
-  const ATTRACTION_RANGE = 100;
+  const ATTRACTOR_RADIUS = 40;
+  const ATTRACTION_RANGE = 150;
   const ATTRACTOR_FOLLOW_EASE = 0.12;
 
   const BASE_ACCEL = 3.6e-6;
@@ -123,7 +123,7 @@ const initializeMatterBackground = async () => {
           friction: 0,
           frictionAir: 0.02,
           angle: Common.random(0, Math.PI * 2),
-          render: { lineWidth: 2 },
+          render: { lineWidth: 1 },
         }),
       polygonSize,
       "outline",
@@ -131,9 +131,9 @@ const initializeMatterBackground = async () => {
 
     const isAccent = Common.random() > 0.3;
     const circleSpecs = [
-      { radius: Common.random(2, 8), mass: 0.1, friction: 0, frictionAir: 0.01, colorRole: isAccent ? "pink" : "ghost", lineWidth: 2 },
-      { radius: Common.random(2, 20), mass: 6, friction: 0, frictionAir: 0, colorRole: isAccent ? "blue" : "ghost", lineWidth: 4 },
-      { radius: Common.random(2, 30), mass: 0.2, friction: 0.6, frictionAir: 0.8, colorRole: "ghost", lineWidth: 3 },
+      { radius: Common.random(2, 8), mass: 0.1, friction: 0, frictionAir: 0.01, colorRole: isAccent ? "pink" : "ghost", lineWidth: 1 },
+      { radius: Common.random(2, 20), mass: 6, friction: 0, frictionAir: 0, colorRole: isAccent ? "blue" : "ghost", lineWidth: 2.5 },
+      { radius: Common.random(2, 30), mass: 0.2, friction: 0.6, frictionAir: 0.8, colorRole: "ghost", lineWidth: 1.5 },
     ];
 
     const circles = circleSpecs.map((spec) =>

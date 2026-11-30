@@ -29,7 +29,7 @@ body {
   border-radius: 999px;
   background: var(--color-surface);
   box-shadow: 0 12px 36px var(--color-header-shadow);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(0px);
 }
 
 .site-brand {

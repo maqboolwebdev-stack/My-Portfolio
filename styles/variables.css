@@ -6,7 +6,7 @@
   --color-ink: #1c2635;
   --color-muted: #66758a;
   --color-accent: #3563e9;
-  --color-surface: rgb(248 250 255 / 88%);
+  --color-surface: transparent;
   --color-page-background: #f3f7fd;
   --color-header-border: rgb(28 47 76 / 9%);
   --color-header-shadow: rgb(34 55 84 / 8%);
@@ -20,14 +20,14 @@
   --color-hero-gradient-end: #eaf1fb;
   --color-canvas-background: #f3f7fd;
   --theme-transition-duration: 600ms;
-  --particle-pink: #d77883;
-  --particle-pink-stroke: #ba626e;
-  --particle-blue: #6684be;
-  --particle-blue-stroke: #506da4;
-  --particle-gray: #f1f5fb;
-  --particle-gray-stroke: #f8faff;
-  --particle-outline: #f6f9ff;
-  --particle-outline-stroke: #d9e3f1;
+  --particle-pink: rgb(199 120 130 / 12%);
+  --particle-pink-stroke: rgb(178 105 116 / 15%);
+  --particle-blue: rgb(96 122 168 / 10%);
+  --particle-blue-stroke: rgb(82 107 151 / 14%);
+  --particle-gray: rgb(148 165 188 / 3%);
+  --particle-gray-stroke: rgb(140 155 177 / 5%);
+  --particle-outline: rgb(117 136 163 / 1%);
+  --particle-outline-stroke: rgb(117 136 163 / 3%);
   --color-attractor-background: #dce6f4;
 }
 
@@ -36,7 +36,7 @@
   --color-ink: #f3f5f9;
   --color-muted: #b5bfd0;
   --color-accent: #93b4ff;
-  --color-surface: rgb(25 30 40 / 88%);
+  --color-surface: transparent;
   --color-page-background: #11151d;
   --color-header-border: rgb(255 255 255 / 12%);
   --color-header-shadow: rgb(0 0 0 / 36%);
@@ -49,13 +49,13 @@
   --color-hero-gradient-start: #1b2230;
   --color-hero-gradient-end: #11151d;
   --color-canvas-background: #11151d;
-  --particle-pink: #a55e6b;
-  --particle-pink-stroke: #864d58;
-  --particle-blue: #596b91;
-  --particle-blue-stroke: #455879;
-  --particle-gray: #464d58;
-  --particle-gray-stroke: #68717f;
-  --particle-outline: #8e949f;
-  --particle-outline-stroke: #717985;
-  --color-attractor-background: #000000;
+  --particle-pink: rgb(191 127 139 / 9%);
+  --particle-pink-stroke: rgb(167 108 121 / 13%);
+  --particle-blue: rgb(117 139 179 / 10%);
+  --particle-blue-stroke: rgb(98 121 163 / 14%);
+  --particle-gray: rgb(168 183 206 / 3%);
+  --particle-gray-stroke: rgb(150 169 196 / 5%);
+  --particle-outline: rgb(222 230 243 / 1%);
+  --particle-outline-stroke: rgb(194 210 232 / 3%);
+  --color-attractor-background: #1b2230;
 }
