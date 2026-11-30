@@ -8,7 +8,7 @@ body {
   overflow-x: hidden;
   background: var(--color-page-background);
   color: var(--color-ink);
-  font-family: var(--inter);
+  font-family: var(--body-font);
   font-optical-sizing: auto;
   font-weight: 400;
 }

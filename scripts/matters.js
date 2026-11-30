@@ -1,4 +1,4 @@
-export const initMatterBackground = async () => {
+const initializeMatterBackground = async () => {
   const canvasHost = document.getElementById("wrapper-canvas");
 
   if (!canvasHost) throw new Error("Matter.js canvas container was not found.");
@@ -56,6 +56,8 @@ export const initMatterBackground = async () => {
 
   const bounds = hero.getBoundingClientRect();
   const engine = Engine.create();
+  engine.positionIterations = 3;
+  engine.velocityIterations = 2;
   const runner = Runner.create();
   const render = Render.create({
     element: canvasHost,
@@ -253,16 +255,37 @@ export const initMatterBackground = async () => {
     Render.world(render);
   } else {
     let isRunning = false;
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !isRunning) {
+    let isHeroVisible = false;
+    const updateRunner = () => {
+      const shouldRun = isHeroVisible && window.innerWidth > 768;
+
+      if (shouldRun && !isRunning) {
         Runner.run(runner, engine);
         Render.run(render);
         isRunning = true;
-      } else if (!entry.isIntersecting && isRunning) {
+      } else if (!shouldRun && isRunning) {
         Runner.stop(runner);
         Render.stop(render);
         isRunning = false;
       }
+    };
+
+    new IntersectionObserver(([entry]) => {
+      isHeroVisible = entry.isIntersecting;
+      updateRunner();
     }).observe(hero);
+    window.addEventListener("resize", updateRunner, { passive: true });
   }
+};
+
+export const initMatterBackground = () => {
+  let initialization;
+  const initializeWhenWide = () => {
+  if (window.innerWidth > 768 && !initialization) {
+    initialization = initializeMatterBackground();
+  }
+  };
+
+  window.addEventListener("resize", initializeWhenWide, { passive: true });
+  initializeWhenWide();
 };
