@@ -1,9 +1,12 @@
-(() => {
-  const Matter = window.Matter;
+export const initMatterBackground = async () => {
   const canvasHost = document.getElementById("wrapper-canvas");
 
-  if (!Matter) throw new Error("Matter.js failed to load.");
   if (!canvasHost) throw new Error("Matter.js canvas container was not found.");
+
+  const { default: Matter } = await import(
+    "https://cdn.jsdelivr.net/npm/matter-js@0.20.0/+esm"
+  );
+  if (!Matter) throw new Error("Matter.js failed to load.");
 
   const { Bodies, Body, Common, Composite, Engine, Events, Render, Runner } = Matter;
   const hero = canvasHost.closest(".hero");
@@ -262,4 +265,4 @@
       }
     }).observe(hero);
   }
-})();
+};

@@ -1,157 +1,159 @@
-const iconToggle = document.querySelector("[data-icon-toggle]");
-const sunIcon = iconToggle?.querySelector(".icon-toggle__symbol--sun");
-const moonIcon = iconToggle?.querySelector(".icon-toggle__symbol--moon");
-const themeRoot = document.documentElement;
-const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+export const initIconToggle = () => {
+  const iconToggle = document.querySelector("[data-icon-toggle]");
+  const sunIcon = iconToggle?.querySelector(".icon-toggle__symbol--sun");
+  const moonIcon = iconToggle?.querySelector(".icon-toggle__symbol--moon");
+  const themeRoot = document.documentElement;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-if (
-  !(iconToggle instanceof HTMLButtonElement) ||
-  !(sunIcon instanceof SVGSVGElement) ||
-  !(moonIcon instanceof SVGSVGElement)
-) {
-  throw new Error("Theme toggle button or icons were not found.");
-}
-
-const setTheme = (theme, notifyThemeChange = true) => {
-  const isDark = theme === "dark";
-  themeRoot.dataset.theme = theme;
-  iconToggle.setAttribute("aria-pressed", String(isDark));
-  iconToggle.setAttribute(
-    "aria-label",
-    `Switch to ${isDark ? "light" : "dark"} theme`,
-  );
-
-  if (themeColorMeta) {
-    themeColorMeta.content = getComputedStyle(themeRoot)
-      .getPropertyValue("--color-page-background")
-      .trim();
+  if (
+    !(iconToggle instanceof HTMLButtonElement) ||
+    !(sunIcon instanceof SVGSVGElement) ||
+    !(moonIcon instanceof SVGSVGElement)
+  ) {
+    throw new Error("Theme toggle button or icons were not found.");
   }
 
-  if (notifyThemeChange) {
-    document.dispatchEvent(new Event("portfolio:themechange"));
-  }
-};
+  const setTheme = (theme, notifyThemeChange = true) => {
+    const isDark = theme === "dark";
+    themeRoot.dataset.theme = theme;
+    iconToggle.setAttribute("aria-pressed", String(isDark));
+    iconToggle.setAttribute(
+      "aria-label",
+      `Switch to ${isDark ? "light" : "dark"} theme`,
+    );
 
-const getThemeTransitionDuration = () => {
-  const duration = getComputedStyle(themeRoot)
-    .getPropertyValue("--theme-transition-duration")
-    .trim();
-  const value = Number.parseFloat(duration);
-
-  if (!Number.isFinite(value)) return 750;
-  return duration.endsWith("ms") ? value : value * 1000;
-};
-
-let currentTheme = themeRoot.dataset.theme === "dark" ? "dark" : "light";
-let isPointerOverToggle = false;
-let hoverAnimationSuppressed = false;
-iconToggle.dataset.hoverAnimation = "false";
-setTheme(currentTheme, false);
-
-const animateIconSwap = (outgoingIcon, incomingIcon, duration) => {
-  for (const icon of [outgoingIcon, incomingIcon]) {
-    for (const animation of icon.getAnimations()) {
-      animation.cancel();
+    if (themeColorMeta) {
+      themeColorMeta.content = getComputedStyle(themeRoot)
+        .getPropertyValue("--color-page-background")
+        .trim();
     }
-  }
 
-  const animationOptions = {
-    duration,
-    easing: "cubic-bezier(0.42, 0, 1, 1)",
+    if (notifyThemeChange) {
+      document.dispatchEvent(new Event("portfolio:themechange"));
+    }
   };
 
-  outgoingIcon.animate(
-    [
-      { opacity: 1, transform: "translateY(0)" },
-      { opacity: 0, transform: "translateY(32px)" },
-    ],
-    animationOptions,
-  );
-  incomingIcon.animate(
-    [
-      { opacity: 0, transform: "translateY(-32px)" },
-      { opacity: 1, transform: "translateY(0)" },
-    ],
-    animationOptions,
-  );
-};
+  const getThemeTransitionDuration = () => {
+    const duration = getComputedStyle(themeRoot)
+      .getPropertyValue("--theme-transition-duration")
+      .trim();
+    const value = Number.parseFloat(duration);
 
-const transitionTheme = async (theme, outgoingIcon, incomingIcon) => {
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  iconToggle.disabled = true;
+    if (!Number.isFinite(value)) return 750;
+    return duration.endsWith("ms") ? value : value * 1000;
+  };
 
-  try {
-    if (
-      !reducedMotion &&
-      typeof document.startViewTransition === "function"
-    ) {
-      const bounds = iconToggle.getBoundingClientRect();
-      themeRoot.style.setProperty(
-        "--theme-origin-x",
-        `${bounds.left + bounds.width / 2}px`,
-      );
-      themeRoot.style.setProperty(
-        "--theme-origin-y",
-        `${bounds.top + bounds.height / 2}px`,
-      );
+  let currentTheme = themeRoot.dataset.theme === "dark" ? "dark" : "light";
+  let isPointerOverToggle = false;
+  let hoverAnimationSuppressed = false;
+  iconToggle.dataset.hoverAnimation = "false";
+  setTheme(currentTheme, false);
 
-      const transition = document.startViewTransition(() => setTheme(theme));
-      await transition.finished;
-    } else {
-      setTheme(theme);
-
-      if (!reducedMotion) {
-        const transitionDuration = getThemeTransitionDuration();
-        animateIconSwap(outgoingIcon, incomingIcon, transitionDuration);
-        await new Promise((resolve) =>
-          window.setTimeout(resolve, transitionDuration),
-        );
+  const animateIconSwap = (outgoingIcon, incomingIcon, duration) => {
+    for (const icon of [outgoingIcon, incomingIcon]) {
+      for (const animation of icon.getAnimations()) {
+        animation.cancel();
       }
     }
-  } finally {
-    themeRoot.style.removeProperty("--theme-origin-x");
-    themeRoot.style.removeProperty("--theme-origin-y");
-    iconToggle.disabled = false;
-  }
-};
 
-iconToggle.addEventListener("pointerenter", () => {
-  if (iconToggle.disabled) return;
-  isPointerOverToggle = true;
-  if (!hoverAnimationSuppressed) {
-    iconToggle.dataset.hoverAnimation = "true";
-  }
-});
+    const animationOptions = {
+      duration,
+      easing: "cubic-bezier(0.42, 0, 1, 1)",
+    };
 
-iconToggle.addEventListener("pointermove", () => {
-  if (
-    !iconToggle.disabled &&
-    isPointerOverToggle &&
-    hoverAnimationSuppressed
-  ) {
+    outgoingIcon.animate(
+      [
+        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0, transform: "translateY(32px)" },
+      ],
+      animationOptions,
+    );
+    incomingIcon.animate(
+      [
+        { opacity: 0, transform: "translateY(-32px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      animationOptions,
+    );
+  };
+
+  const transitionTheme = async (theme, outgoingIcon, incomingIcon) => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    iconToggle.disabled = true;
+
+    try {
+      if (
+        !reducedMotion &&
+        typeof document.startViewTransition === "function"
+      ) {
+        const bounds = iconToggle.getBoundingClientRect();
+        themeRoot.style.setProperty(
+          "--theme-origin-x",
+          `${bounds.left + bounds.width / 2}px`,
+        );
+        themeRoot.style.setProperty(
+          "--theme-origin-y",
+          `${bounds.top + bounds.height / 2}px`,
+        );
+
+        const transition = document.startViewTransition(() => setTheme(theme));
+        await transition.finished;
+      } else {
+        setTheme(theme);
+
+        if (!reducedMotion) {
+          const transitionDuration = getThemeTransitionDuration();
+          animateIconSwap(outgoingIcon, incomingIcon, transitionDuration);
+          await new Promise((resolve) =>
+            window.setTimeout(resolve, transitionDuration),
+          );
+        }
+      }
+    } finally {
+      themeRoot.style.removeProperty("--theme-origin-x");
+      themeRoot.style.removeProperty("--theme-origin-y");
+      iconToggle.disabled = false;
+    }
+  };
+
+  iconToggle.addEventListener("pointerenter", () => {
+    if (iconToggle.disabled) return;
+    isPointerOverToggle = true;
+    if (!hoverAnimationSuppressed) {
+      iconToggle.dataset.hoverAnimation = "true";
+    }
+  });
+
+  iconToggle.addEventListener("pointermove", () => {
+    if (
+      !iconToggle.disabled &&
+      isPointerOverToggle &&
+      hoverAnimationSuppressed
+    ) {
+      hoverAnimationSuppressed = false;
+      iconToggle.dataset.hoverAnimation = "true";
+    }
+  });
+
+  iconToggle.addEventListener("pointerleave", () => {
+    isPointerOverToggle = false;
     hoverAnimationSuppressed = false;
-    iconToggle.dataset.hoverAnimation = "true";
-  }
-});
-
-iconToggle.addEventListener("pointerleave", () => {
-  isPointerOverToggle = false;
-  hoverAnimationSuppressed = false;
-  iconToggle.dataset.hoverAnimation = "false";
-});
-
-iconToggle.addEventListener("click", async () => {
-  if (iconToggle.disabled) return;
-
-  if (isPointerOverToggle) {
-    hoverAnimationSuppressed = true;
     iconToggle.dataset.hoverAnimation = "false";
-  }
+  });
 
-  const outgoingIcon = currentTheme === "light" ? moonIcon : sunIcon;
-  const incomingIcon = currentTheme === "light" ? sunIcon : moonIcon;
-  currentTheme = currentTheme === "light" ? "dark" : "light";
-  await transitionTheme(currentTheme, outgoingIcon, incomingIcon);
-});
+  iconToggle.addEventListener("click", async () => {
+    if (iconToggle.disabled) return;
+
+    if (isPointerOverToggle) {
+      hoverAnimationSuppressed = true;
+      iconToggle.dataset.hoverAnimation = "false";
+    }
+
+    const outgoingIcon = currentTheme === "light" ? moonIcon : sunIcon;
+    const incomingIcon = currentTheme === "light" ? sunIcon : moonIcon;
+    currentTheme = currentTheme === "light" ? "dark" : "light";
+    await transitionTheme(currentTheme, outgoingIcon, incomingIcon);
+  });
+};
