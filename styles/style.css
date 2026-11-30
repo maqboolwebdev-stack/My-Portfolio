@@ -1,4 +1,5 @@
-@import url("./variables.css");
+@import url('./variables.css');
+@import url('./media.css');
 
 :root {
   --satoshi: 'Satoshi', sans-serif;
@@ -110,7 +111,7 @@ body {
 .icon-toggle:focus-visible,
 .site-brand:focus-visible,
 .primary-navigation__list a:focus-visible {
-  outline: 3px solid var(--color-accent-subtle);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 4px;
 }
 
@@ -197,49 +198,4 @@ body {
   font-weight: 700;
   letter-spacing: -0.075em;
   line-height: 0.98;
-}
-
-@media (max-width: 560px) {
-  .site-header {
-    width: calc(100% - 28px);
-    min-height: 64px;
-    gap: 14px;
-    padding: 8px 9px 8px 16px;
-  }
-
-  .site-brand__mark {
-    width: 40px;
-    height: 28px;
-  }
-
-  .primary-navigation__list {
-    gap: clamp(10px, 3.2vw, 18px);
-  }
-
-  .primary-navigation__list a {
-    font-size: 0.78rem;
-  }
-
-  .icon-toggle {
-    width: 40px;
-    height: 40px;
-  }
-
-  .icon-toggle__symbol {
-    width: 21px;
-    height: 21px;
-  }
-
-  .hero-content__title {
-    font-size: clamp(2.35rem, 10vw, 3.5rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
 }
