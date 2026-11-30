@@ -9,8 +9,8 @@
 
 
     <linearGradient id="w-fill-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#1e293b" />
+      <stop offset="0%" stop-color="#0f172a00" />
+      <stop offset="100%" stop-color="#1e293b00" />
     </linearGradient>
 
 
