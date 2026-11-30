@@ -19,6 +19,7 @@
   --color-hero-gradient-start: #f7faff;
   --color-hero-gradient-end: #eaf1fb;
   --color-canvas-background: #f3f7fd;
+  --theme-transition-duration: 600ms;
   --particle-pink: #d77883;
   --particle-pink-stroke: #ba626e;
   --particle-blue: #6684be;

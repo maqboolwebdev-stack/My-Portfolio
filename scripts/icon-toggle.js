@@ -12,7 +12,7 @@ if (
   throw new Error("Theme toggle button or icons were not found.");
 }
 
-const setTheme = (theme) => {
+const setTheme = (theme, notifyThemeChange = true) => {
   const isDark = theme === "dark";
   themeRoot.dataset.theme = theme;
   iconToggle.setAttribute("aria-pressed", String(isDark));
@@ -27,27 +27,37 @@ const setTheme = (theme) => {
       .trim();
   }
 
-  document.dispatchEvent(new Event("portfolio:themechange"));
+  if (notifyThemeChange) {
+    document.dispatchEvent(new Event("portfolio:themechange"));
+  }
+};
+
+const getThemeTransitionDuration = () => {
+  const duration = getComputedStyle(themeRoot)
+    .getPropertyValue("--theme-transition-duration")
+    .trim();
+  const value = Number.parseFloat(duration);
+
+  if (!Number.isFinite(value)) return 750;
+  return duration.endsWith("ms") ? value : value * 1000;
 };
 
 let currentTheme = themeRoot.dataset.theme === "dark" ? "dark" : "light";
 let isPointerOverToggle = false;
 let hoverAnimationSuppressed = false;
 iconToggle.dataset.hoverAnimation = "false";
-setTheme(currentTheme);
+setTheme(currentTheme, false);
 
-const animateIconSwap = (outgoingIcon, incomingIcon) => {
+const animateIconSwap = (outgoingIcon, incomingIcon, duration) => {
   for (const icon of [outgoingIcon, incomingIcon]) {
     for (const animation of icon.getAnimations()) {
       animation.cancel();
     }
   }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   const animationOptions = {
-    duration: 420,
-    easing: "cubic-bezier(0.2, 0.75, 0.2, 1)",
+    duration,
+    easing: "cubic-bezier(0.42, 0, 1, 1)",
   };
 
   outgoingIcon.animate(
@@ -66,7 +76,49 @@ const animateIconSwap = (outgoingIcon, incomingIcon) => {
   );
 };
 
+const transitionTheme = async (theme, outgoingIcon, incomingIcon) => {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  iconToggle.disabled = true;
+
+  try {
+    if (
+      !reducedMotion &&
+      typeof document.startViewTransition === "function"
+    ) {
+      const bounds = iconToggle.getBoundingClientRect();
+      themeRoot.style.setProperty(
+        "--theme-origin-x",
+        `${bounds.left + bounds.width / 2}px`,
+      );
+      themeRoot.style.setProperty(
+        "--theme-origin-y",
+        `${bounds.top + bounds.height / 2}px`,
+      );
+
+      const transition = document.startViewTransition(() => setTheme(theme));
+      await transition.finished;
+    } else {
+      setTheme(theme);
+
+      if (!reducedMotion) {
+        const transitionDuration = getThemeTransitionDuration();
+        animateIconSwap(outgoingIcon, incomingIcon, transitionDuration);
+        await new Promise((resolve) =>
+          window.setTimeout(resolve, transitionDuration),
+        );
+      }
+    }
+  } finally {
+    themeRoot.style.removeProperty("--theme-origin-x");
+    themeRoot.style.removeProperty("--theme-origin-y");
+    iconToggle.disabled = false;
+  }
+};
+
 iconToggle.addEventListener("pointerenter", () => {
+  if (iconToggle.disabled) return;
   isPointerOverToggle = true;
   if (!hoverAnimationSuppressed) {
     iconToggle.dataset.hoverAnimation = "true";
@@ -74,7 +126,11 @@ iconToggle.addEventListener("pointerenter", () => {
 });
 
 iconToggle.addEventListener("pointermove", () => {
-  if (isPointerOverToggle && hoverAnimationSuppressed) {
+  if (
+    !iconToggle.disabled &&
+    isPointerOverToggle &&
+    hoverAnimationSuppressed
+  ) {
     hoverAnimationSuppressed = false;
     iconToggle.dataset.hoverAnimation = "true";
   }
@@ -86,7 +142,9 @@ iconToggle.addEventListener("pointerleave", () => {
   iconToggle.dataset.hoverAnimation = "false";
 });
 
-iconToggle.addEventListener("click", () => {
+iconToggle.addEventListener("click", async () => {
+  if (iconToggle.disabled) return;
+
   if (isPointerOverToggle) {
     hoverAnimationSuppressed = true;
     iconToggle.dataset.hoverAnimation = "false";
@@ -95,6 +153,5 @@ iconToggle.addEventListener("click", () => {
   const outgoingIcon = currentTheme === "light" ? moonIcon : sunIcon;
   const incomingIcon = currentTheme === "light" ? sunIcon : moonIcon;
   currentTheme = currentTheme === "light" ? "dark" : "light";
-  setTheme(currentTheme);
-  animateIconSwap(outgoingIcon, incomingIcon);
+  await transitionTheme(currentTheme, outgoingIcon, incomingIcon);
 });

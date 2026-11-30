@@ -96,13 +96,15 @@ body {
   overflow: hidden;
   color: inherit;
   cursor: pointer;
-  transition:
-    border-color 160ms ease,
-    transform 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .icon-toggle:hover {
   border-color: var(--color-accent-subtle);
+}
+
+.icon-toggle:disabled {
+  cursor: wait;
 }
 
 .icon-toggle:focus-visible,
@@ -127,7 +129,7 @@ body {
 .icon-toggle:not([aria-pressed='true']) .icon-toggle__symbol--moon,
 .icon-toggle[aria-pressed='true'] .icon-toggle__symbol--sun {
   opacity: 1;
-  transform: translateY(0);
+  view-transition-name: theme-icon;
 }
 
 .moon-stars {
@@ -154,6 +156,58 @@ body {
 .icon-toggle[data-hover-animation='true']:not([aria-pressed='true'])
   .icon-toggle__symbol--moon {
   animation: moon-sway 3s ease-in-out infinite;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-color-reveal var(--theme-transition-duration)
+    cubic-bezier(0.42, 0, 1, 1) both;
+}
+
+::view-transition-old(theme-icon) {
+  animation: theme-icon-exit var(--theme-transition-duration)
+    cubic-bezier(0.42, 0, 1, 1) both;
+}
+
+::view-transition-new(theme-icon) {
+  animation: theme-icon-enter var(--theme-transition-duration)
+    cubic-bezier(0.42, 0, 1, 1) both;
+}
+
+@keyframes theme-color-reveal {
+  from {
+    clip-path: circle(
+      0 at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%)
+    );
+  }
+
+  to {
+    clip-path: circle(
+      150vmax at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%)
+    );
+  }
+}
+
+@keyframes theme-icon-exit {
+  to {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes theme-icon-enter {
+  from {
+    transform: translateY(-32px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes sun-spin {
