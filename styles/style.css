@@ -1,10 +1,8 @@
+@import url("./variables.css");
+
 :root {
   --satoshi: 'Satoshi', sans-serif;
   --inter: 'Inter', sans-serif;
-  --color-ink: #171a22;
-  --color-muted: #697386;
-  --color-accent: #3563e9;
-  --color-surface: rgb(255 255 255 / 84%);
   --content-width: 1160px;
 }
 
@@ -13,7 +11,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
-  background: #f5f7fb;
+  background: var(--color-page-background);
   color: var(--color-ink);
   font-family: var(--inter);
   font-optical-sizing: auto;
@@ -32,10 +30,10 @@ body {
   gap: clamp(16px, 3vw, 36px);
   padding: 10px 12px 10px 22px;
   transform: translateX(-50%);
-  border: 1px solid rgb(23 26 34 / 8%);
+  border: 1px solid var(--color-header-border);
   border-radius: 999px;
   background: var(--color-surface);
-  box-shadow: 0 12px 36px rgb(23 26 34 / 7%);
+  box-shadow: 0 12px 36px var(--color-header-shadow);
   backdrop-filter: blur(18px);
 }
 
@@ -95,9 +93,9 @@ body {
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
-  border: 1px solid rgb(23 26 34 / 10%);
+  border: 1px solid var(--color-control-border);
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-control-background);
   color: inherit;
   cursor: pointer;
   transition:
@@ -106,13 +104,13 @@ body {
 }
 
 .icon-toggle:hover {
-  border-color: rgb(53 99 233 / 45%);
+  border-color: var(--color-accent-subtle);
 }
 
 .icon-toggle:focus-visible,
 .site-brand:focus-visible,
 .primary-navigation__list a:focus-visible {
-  outline: 3px solid rgb(53 99 233 / 45%);
+  outline: 3px solid var(--color-accent-subtle);
   outline-offset: 4px;
 }
 
@@ -142,10 +140,14 @@ body {
   background:
     radial-gradient(
       ellipse at 50% 42%,
-      rgb(255 255 255 / 92%),
-      transparent 58%
+      var(--color-hero-highlight),
+      var(--color-hero-highlight-fade) 58%
     ),
-    linear-gradient(135deg, #f8faff 0%, #edf2fb 100%);
+    linear-gradient(
+      135deg,
+      var(--color-hero-gradient-start) 0%,
+      var(--color-hero-gradient-end) 100%
+    );
 }
 
 #wrapper-canvas {
@@ -184,7 +186,7 @@ body {
 .hero-content__eyebrow::after {
   width: 22px;
   height: 1px;
-  background: currentColor;
+  background: var(--color-accent);
   content: '';
 }
 

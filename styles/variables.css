@@ -1,0 +1,17 @@
+:root {
+  --color-ink: #171a22;
+  --color-muted: #697386;
+  --color-accent: #3563e9;
+  --color-surface: rgb(255 255 255 / 84%);
+  --color-page-background: #f5f7fb;
+  --color-header-border: rgb(23 26 34 / 8%);
+  --color-header-shadow: rgb(23 26 34 / 7%);
+  --color-control-border: rgb(23 26 34 / 10%);
+  --color-control-background: #fff;
+  --color-accent-subtle: rgb(53 99 233 / 45%);
+  --color-hero-highlight: rgb(255 255 255 / 92%);
+  --color-hero-highlight-fade: rgb(255 255 255 / 0%);
+  --color-hero-gradient-start: #f8faff;
+  --color-hero-gradient-end: #edf2fb;
+}
+
