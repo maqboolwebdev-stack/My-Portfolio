@@ -1,18 +1,58 @@
 :root {
-  --color-ink: #171a22;
-  --color-muted: #697386;
+  color-scheme: light;
+  --color-ink: #1c2635;
+  --color-muted: #66758a;
   --color-accent: #3563e9;
-  --color-surface: rgb(255 255 255 / 84%);
-  --color-page-background: #f5f7fb;
-  --color-header-border: rgb(23 26 34 / 8%);
-  --color-header-shadow: rgb(23 26 34 / 7%);
-  --color-control-border: rgb(23 26 34 / 10%);
-  --color-control-background: #fff;
+  --color-surface: rgb(248 250 255 / 88%);
+  --color-page-background: #f3f7fd;
+  --color-header-border: rgb(28 47 76 / 9%);
+  --color-header-shadow: rgb(34 55 84 / 8%);
+  --color-control-border: rgb(40 63 96 / 12%);
+  --color-control-background: #f5f8ff;
   --color-accent-subtle: rgb(53 99 233 / 45%);
-  --color-focus-ring: #000;
-  --color-hero-highlight: rgb(255 255 255 / 92%);
-  --color-hero-highlight-fade: rgb(255 255 255 / 0%);
-  --color-hero-gradient-start: #f8faff;
-  --color-hero-gradient-end: #edf2fb;
+  --color-focus-ring: #263750;
+  --color-hero-highlight: rgb(249 251 255 / 94%);
+  --color-hero-highlight-fade: rgb(239 245 255 / 0%);
+  --color-hero-gradient-start: #f7faff;
+  --color-hero-gradient-end: #eaf1fb;
+  --color-canvas-background: #f3f7fd;
+  --particle-pink: #d77883;
+  --particle-pink-stroke: #ba626e;
+  --particle-blue: #6684be;
+  --particle-blue-stroke: #506da4;
+  --particle-gray: #f1f5fb;
+  --particle-gray-stroke: #f8faff;
+  --particle-outline: #f6f9ff;
+  --particle-outline-stroke: #d9e3f1;
+  --color-attractor-background: #dce6f4;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #f3f5f9;
+  --color-muted: #b5bfd0;
+  --color-accent: #93b4ff;
+  --color-surface: rgb(25 30 40 / 88%);
+  --color-page-background: #11151d;
+  --color-header-border: rgb(255 255 255 / 12%);
+  --color-header-shadow: rgb(0 0 0 / 36%);
+  --color-control-border: rgb(255 255 255 / 16%);
+  --color-control-background: #202633;
+  --color-accent-subtle: rgb(147 180 255 / 60%);
+  --color-focus-ring: #fff;
+  --color-hero-highlight: rgb(39 46 61 / 72%);
+  --color-hero-highlight-fade: rgb(17 21 29 / 0%);
+  --color-hero-gradient-start: #1b2230;
+  --color-hero-gradient-end: #11151d;
+  --color-canvas-background: #11151d;
+  --particle-pink: #a55e6b;
+  --particle-pink-stroke: #864d58;
+  --particle-blue: #596b91;
+  --particle-blue-stroke: #455879;
+  --particle-gray: #464d58;
+  --particle-gray-stroke: #68717f;
+  --particle-outline: #8e949f;
+  --particle-outline-stroke: #717985;
+  --color-attractor-background: #11151d;
 }
 

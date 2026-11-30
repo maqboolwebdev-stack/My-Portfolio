@@ -26,12 +26,30 @@
   const OVERSHOOT_SPEED_BURST = 2.5;
   const POINTER_VELOCITY_DECAY = 0.9;
 
-  const COLORS = {
-    pink: { fill: "#FF2D6A", stroke: "#E9202E" },
-    blue: { fill: "#4267F8", stroke: "#3257E8" },
-    ghost: { fill: "rgb(240, 240, 240)", stroke: "#FFFFFF" },
-    outline: { fill: "#FFFFFF", stroke: "#DDDDDD" },
-  };
+  const getThemeColor = (name) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const getCanvasBackground = () => getThemeColor("--color-canvas-background");
+  const getAttractorBackground = () =>
+    getThemeColor("--color-attractor-background");
+  const getParticleColors = () => ({
+    pink: {
+      fill: getThemeColor("--particle-pink"),
+      stroke: getThemeColor("--particle-pink-stroke"),
+    },
+    blue: {
+      fill: getThemeColor("--particle-blue"),
+      stroke: getThemeColor("--particle-blue-stroke"),
+    },
+    ghost: {
+      fill: getThemeColor("--particle-gray"),
+      stroke: getThemeColor("--particle-gray-stroke"),
+    },
+    outline: {
+      fill: getThemeColor("--particle-outline"),
+      stroke: getThemeColor("--particle-outline-stroke"),
+    },
+  });
+  let colors = getParticleColors();
 
   const bounds = hero.getBoundingClientRect();
   const engine = Engine.create();
@@ -43,7 +61,7 @@
       width: bounds.width,
       height: bounds.height,
       wireframes: false,
-      background: "rgb(255, 255, 255)",
+      background: getCanvasBackground(),
     },
   });
   engine.gravity.scale = 0;
@@ -53,7 +71,11 @@
 
   const attractor = Bodies.circle(pointer.x, pointer.y, ATTRACTOR_RADIUS, {
     isStatic: true,
-    render: { fillStyle: COLORS.ghost.fill, strokeStyle: COLORS.ghost.fill, lineWidth: 0 },
+    render: {
+      fillStyle: getAttractorBackground(),
+      strokeStyle: getAttractorBackground(),
+      lineWidth: 0,
+    },
   });
   Composite.add(engine.world, attractor);
 
@@ -74,11 +96,15 @@
   const sizeToSpeedFactor = (size) =>
     Common.clamp(REFERENCE_SIZE / Math.max(size, 1), MIN_SIZE_FACTOR, MAX_SIZE_FACTOR);
 
-  const createAttractedBody = (factory, size) => {
+  const createAttractedBody = (factory, size, colorRole) => {
     const body = factory();
+    const color = colors[colorRole];
+    body.render.fillStyle = color.fill;
+    body.render.strokeStyle = color.stroke;
     body.plugin = {
       sizeFactor: sizeToSpeedFactor(size),
       speedVariance: Common.random(...SPEED_VARIANCE_RANGE),
+      colorRole,
     };
     return body;
   };
@@ -92,16 +118,17 @@
           friction: 0,
           frictionAir: 0.02,
           angle: Common.random(0, Math.PI * 2),
-          render: { fillStyle: COLORS.outline.fill, strokeStyle: COLORS.outline.stroke, lineWidth: 2 },
+          render: { lineWidth: 2 },
         }),
       polygonSize,
+      "outline",
     );
 
     const isAccent = Common.random() > 0.3;
     const circleSpecs = [
-      { radius: Common.random(2, 8), mass: 0.1, friction: 0, frictionAir: 0.01, colors: isAccent ? COLORS.pink : COLORS.ghost, lineWidth: 2 },
-      { radius: Common.random(2, 20), mass: 6, friction: 0, frictionAir: 0, colors: isAccent ? COLORS.blue : COLORS.ghost, lineWidth: 4 },
-      { radius: Common.random(2, 30), mass: 0.2, friction: 0.6, frictionAir: 0.8, colors: COLORS.ghost, lineWidth: 3 },
+      { radius: Common.random(2, 8), mass: 0.1, friction: 0, frictionAir: 0.01, colorRole: isAccent ? "pink" : "ghost", lineWidth: 2 },
+      { radius: Common.random(2, 20), mass: 6, friction: 0, frictionAir: 0, colorRole: isAccent ? "blue" : "ghost", lineWidth: 4 },
+      { radius: Common.random(2, 30), mass: 0.2, friction: 0.6, frictionAir: 0.8, colorRole: "ghost", lineWidth: 3 },
     ];
 
     const circles = circleSpecs.map((spec) =>
@@ -111,9 +138,10 @@
             mass: spec.mass,
             friction: spec.friction,
             frictionAir: spec.frictionAir,
-            render: { fillStyle: spec.colors.fill, strokeStyle: spec.colors.stroke, lineWidth: spec.lineWidth },
+            render: { lineWidth: spec.lineWidth },
           }),
         spec.radius,
+        spec.colorRole,
       ),
     );
 
@@ -124,6 +152,23 @@
     createParticleCluster(Common.random(0, bounds.width), Common.random(0, bounds.height)),
   ).flat();
   Composite.add(engine.world, attractedBodies);
+
+  document.addEventListener("portfolio:themechange", () => {
+    colors = getParticleColors();
+    const canvasBackground = getCanvasBackground();
+    const attractorBackground = getAttractorBackground();
+    render.options.background = canvasBackground;
+    attractor.render.fillStyle = attractorBackground;
+    attractor.render.strokeStyle = attractorBackground;
+
+    for (const body of attractedBodies) {
+      const color = colors[body.plugin.colorRole];
+      body.render.fillStyle = color.fill;
+      body.render.strokeStyle = color.stroke;
+    }
+
+    Render.world(render);
+  });
 
   const pullTowardAttractor = (body, pointerSpeed) => {
     const offsetX = attractor.position.x - body.position.x;

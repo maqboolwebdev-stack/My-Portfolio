@@ -53,6 +53,7 @@ body {
 
 .site-brand__mark > g path,
 .site-brand__mark > path {
+  stroke: var(--color-ink);
   transition: all 0.3s ease;
 }
 
@@ -89,8 +90,8 @@ body {
 
 .icon-toggle {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
@@ -121,12 +122,15 @@ body {
   height: 23px;
 }
 
-.icon-toggle__symbol--moon,
-.icon-toggle[aria-pressed='true'] .icon-toggle__symbol--sun {
+.icon-toggle__symbol--sun {
   display: none;
 }
 
 .icon-toggle[aria-pressed='true'] .icon-toggle__symbol--moon {
+  display: none;
+}
+
+.icon-toggle[aria-pressed='true'] .icon-toggle__symbol--sun {
   display: block;
 }
 
