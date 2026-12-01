@@ -15,6 +15,10 @@
   --color-page-background: #f3f7fd;
   --color-header-border: rgb(28 47 76 / 9%);
   --color-header-shadow: rgb(34 55 84 / 8%);
+  --color-header-glow-start: #f43f5e;
+  --color-header-glow-middle: #a855f7;
+  --color-header-glow-end: #3563e9;
+  --color-header-glow-shadow: rgb(112 75 235 / 72%);
   --color-control-border: rgb(40 63 96 / 12%);
   --color-control-background: #f5f8ff;
   --color-accent-subtle: rgb(53 99 233 / 45%);
@@ -50,6 +54,10 @@
   --color-page-background: #11151d;
   --color-header-border: rgb(255 255 255 / 12%);
   --color-header-shadow: rgb(0 0 0 / 36%);
+  --color-header-glow-start: #fb7185;
+  --color-header-glow-middle: #c084fc;
+  --color-header-glow-end: #7aa2ff;
+  --color-header-glow-shadow: rgb(167 139 250 / 78%);
   --color-control-border: rgb(255 255 255 / 16%);
   --color-control-background: #202633;
   --color-accent-subtle: rgb(147 180 255 / 60%);

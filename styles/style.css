@@ -14,7 +14,7 @@ body {
 }
 
 .site-header {
-  position: absolute;
+  position: fixed;
   z-index: 2;
   top: clamp(16px, 4vw, 32px);
   left: 50%;
@@ -24,13 +24,63 @@ body {
   align-items: center;
   gap: clamp(16px, 2.4vw, 28px);
   padding: 8px 14px 8px 20px;
-  transform: translateX(-50%);
-  border: 1px solid var(--color-header-border);
+  transform: translate(-50%, var(--header-scroll-offset, 0px));
+  border: 1px solid transparent;
   border-radius: 999px;
   background: var(--color-surface);
   box-shadow: 0 12px 36px var(--color-header-shadow);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+  isolation: isolate;
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header::before {
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    var(--color-header-glow-start),
+    var(--color-header-glow-middle),
+    var(--color-header-glow-end)
+  );
+  content: '';
+  filter: drop-shadow(0 0 6px var(--color-header-glow-shadow));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header[data-arriving='true']::before {
+  animation: header-arrival-glow 900ms ease-out both;
+}
+
+@keyframes header-arrival-glow {
+  0% {
+    opacity: 0;
+  }
+
+  24% {
+    opacity: 0.68;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.site-header[data-scroll-moving='true'] {
+  transition: none;
 }
 
 .site-brand {
@@ -297,6 +347,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header[data-arriving='true']::before {
+    animation: none;
+  }
+
   .icon-toggle__symbol {
     animation: none !important;
   }
@@ -326,6 +380,12 @@ body {
       var(--color-hero-gradient-start) 0%,
       var(--color-hero-gradient-end) 100%
     );
+}
+
+.about-section {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 #wrapper-canvas {
