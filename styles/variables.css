@@ -46,6 +46,8 @@
   --color-attractor-background: #dce6f4;
   --color-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 12px 24px -4px rgba(0, 0, 0, 0.06);
+  --tooltip-background: hsl(0, 0%, 100%);
+  --tooltip-text: hsl(0, 3%, 6%);
 }
 
 :root[data-theme='dark'] {
@@ -92,4 +94,7 @@
   --color-shadow:
     0 12px 32px -4px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --tooltip-background: hsl(0, 0%, 0%);
+  --tooltip-text: hsl(0, 10%, 86%);
+
 }
