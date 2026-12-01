@@ -49,3 +49,29 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 560px) {
+  .about-section {
+    width: calc(100% - 28px);
+    padding-block: 3rem;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-panel--approach {
+    grid-column: auto;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-panel--approach {
+    grid-column: 1 / -1;
+  }
+}
