@@ -10,6 +10,7 @@ export const initScrollHeader = () => {
 
   let lastScrollY = window.scrollY;
   let isPinned = lastScrollY === 0;
+  let hasRevealedSinceTop = false;
   let revealTimeout;
   let glowTimeout;
 
@@ -31,6 +32,7 @@ export const initScrollHeader = () => {
       header.style.setProperty("--header-scroll-offset", "0px");
       delete header.dataset.scrollMoving;
       isPinned = true;
+      hasRevealedSinceTop = true;
     }, HEADER_REVEAL_DELAY);
   };
 
@@ -39,6 +41,7 @@ export const initScrollHeader = () => {
     header.dataset.scrollMoving = "true";
     header.style.setProperty("--header-scroll-offset", "0px");
     isPinned = true;
+    hasRevealedSinceTop = false;
 
     window.requestAnimationFrame(() => {
       delete header.dataset.scrollMoving;
@@ -57,6 +60,7 @@ export const initScrollHeader = () => {
     }
 
     if (isScrollingUp && isPinned) return;
+    if (isPinned && hasRevealedSinceTop) return;
 
     isPinned = false;
     header.dataset.scrollMoving = "true";
