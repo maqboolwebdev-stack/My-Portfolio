@@ -7,6 +7,9 @@
   --color-muted: #66758a;
   --color-accent: #3563e9;
   --color-cta-text: #ffffff;
+  --color-cta-gradient-start: #0004ff;
+  --color-cta-gradient-end: #00d4ff;
+  --color-cta-arrow-hover: #000000;
   --color-surface: transparent;
   --color-page-background: #f3f7fd;
   --color-header-border: rgb(28 47 76 / 9%);
@@ -37,7 +40,10 @@
   --color-ink: #f3f5f9;
   --color-muted: #b5bfd0;
   --color-accent: #93b4ff;
-  --color-cta-text: #11151d;
+  --color-cta-text: #ffffff;
+  --color-cta-gradient-start: #1e3a8a;
+  --color-cta-gradient-end: #155e75;
+  --color-cta-arrow-hover: #ffffff;
   --color-surface: transparent;
   --color-page-background: #11151d;
   --color-header-border: rgb(255 255 255 / 12%);
