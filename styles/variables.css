@@ -10,7 +10,8 @@
   --color-cta-gradient-start: #0004ff;
   --color-cta-gradient-end: #00d4ff;
   --color-cta-arrow-hover: #000000;
-  --color-surface: transparent;
+  --color-surface: rgb(255 255 255 / 76%);
+  --color-nav-hover: rgb(53 99 233 / 9%);
   --color-page-background: #f3f7fd;
   --color-header-border: rgb(28 47 76 / 9%);
   --color-header-shadow: rgb(34 55 84 / 8%);
@@ -44,7 +45,8 @@
   --color-cta-gradient-start: #1e3a8a;
   --color-cta-gradient-end: #155e75;
   --color-cta-arrow-hover: #ffffff;
-  --color-surface: transparent;
+  --color-surface: rgb(24 30 42 / 84%);
+  --color-nav-hover: rgb(147 180 255 / 12%);
   --color-page-background: #11151d;
   --color-header-border: rgb(255 255 255 / 12%);
   --color-header-shadow: rgb(0 0 0 / 36%);
