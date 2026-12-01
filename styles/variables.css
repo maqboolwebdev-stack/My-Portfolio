@@ -13,6 +13,9 @@
   --color-surface: rgb(255 255 255 / 76%);
   --color-nav-hover: rgb(53 99 233 / 9%);
   --color-page-background: #f3f7fd;
+  --color-scrollbar-track: var(--color-page-background);
+  --color-scrollbar-thumb: #3563e9;
+  --color-scrollbar-thumb-hover: #244bd2;
   --color-header-border: rgb(28 47 76 / 9%);
   --color-header-shadow: rgb(34 55 84 / 8%);
   --color-header-glow-start: #f43f5e;
@@ -52,6 +55,9 @@
   --color-surface: rgb(24 30 42 / 84%);
   --color-nav-hover: rgb(147 180 255 / 12%);
   --color-page-background: #11151d;
+  --color-scrollbar-track: var(--color-page-background);
+  --color-scrollbar-thumb: #93b4ff;
+  --color-scrollbar-thumb-hover: #b5caff;
   --color-header-border: rgb(255 255 255 / 12%);
   --color-header-shadow: rgb(0 0 0 / 36%);
   --color-header-glow-start: #fb7185;
