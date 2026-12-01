@@ -382,7 +382,8 @@ body {
     );
 }
 
-.about-section {
+.about-section,
+.page-section {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
@@ -687,3 +688,10 @@ body {
     transform: rotate(-2deg) scale(0.96);
   }
 }
+
+
+ /* about me section */
+
+ h2 {
+  text-align: center;
+ }
