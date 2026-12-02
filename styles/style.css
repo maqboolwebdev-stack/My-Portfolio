@@ -28,8 +28,9 @@ body {
   border: 1px solid transparent;
   border-radius: 999px;
   box-shadow: 0 12px 36px var(--color-header-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: var(--color-glass);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   isolation: isolate;
   transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -190,11 +191,10 @@ body {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--color-control-background);
+  background-color: transparent;
   overflow: hidden;
   color: var(--color-accent);
   cursor: pointer;
-  box-shadow: 0 2px 8px var(--color-header-shadow);
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -811,7 +811,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: center;
+  align-items: start;
 }
 
 .projects-preview {
@@ -941,9 +941,8 @@ body {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1;
-  transition:
-    color 180ms ease,
-    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: none;
+  transition: color 180ms ease;
 }
 
 .project-item__description {
@@ -956,10 +955,14 @@ body {
   font-size: 0.92rem;
   line-height: 1.55;
   opacity: 0;
+  transform: translateY(8px);
+  filter: blur(3px);
   transition:
-    max-height 320ms ease,
-    margin 320ms ease,
-    opacity 180ms ease;
+    max-height 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms ease,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-item__meta {
@@ -1035,14 +1038,12 @@ body {
   color: var(--color-accent);
 }
 
-.project-item.is-active .project-item__heading {
-  transform: translateX(6px);
-}
-
 .project-item.is-active .project-item__description {
   max-height: 80px;
   margin-top: 10px;
   opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
 }
 
 #wrapper-canvas {

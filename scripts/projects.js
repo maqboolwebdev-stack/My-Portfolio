@@ -28,10 +28,10 @@ export const initProjectsShowcase = () => {
     preview.classList.add('is-changing');
     image.animate(
       [
-        { opacity: 0.2, transform: 'translateY(32px) scale(0.985)' },
+        { opacity: 0.18, transform: 'translateY(18px) scale(0.992)' },
         { opacity: 1, transform: 'translateY(0) scale(1)' },
       ],
-      { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
     );
     image.src = nextImage;
     image.alt = project.dataset.alt ?? '';
