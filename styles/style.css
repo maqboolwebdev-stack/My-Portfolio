@@ -793,16 +793,19 @@ body {
   left: 53%;
   width: 420px;
   height: auto;
-  filter: brightness(1.4) saturate(1.1);
+  opacity: 0.72;
+  filter:
+    brightness(1.1)
+    saturate(1.15)
+    drop-shadow(8px 12px 10px rgb(30 64 175 / 18%));
   pointer-events: none;
   transform: translate(-50%, -50%) rotate(8deg);
   transform-origin: right bottom;
-
 }
 
 .hero-content__copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero-content__title {
@@ -815,6 +818,9 @@ body {
   letter-spacing: -0.065em;
   line-height: 0.82;
   text-transform: uppercase;
+  text-shadow:
+    1px 1px 0 rgb(255 255 255 / 72%),
+    3px 5px 12px rgb(15 23 42 / 18%);
 }
 
 .hero-content__title span {
