@@ -479,14 +479,17 @@ body {
   background: var(--tooltip-background);
   color: var(--tooltip-text);
   font-size: 0.75rem;
-  font-weight: 100;
+  font-weight: 500;
   text-align: left;
-  letter-spacing: 1px;
+  letter-spacing: 0.01em;
   padding: 8px 10px;
   border-radius: 6px;
-  width: 200px;
+  width: max-content;
+  max-width: 240px;
   z-index: 10;
   transition: opacity 0.2s ease;
+  height: auto;
+  line-height: 1.4;
 }
 
 .tooltip-text a {
