@@ -497,9 +497,153 @@
       <section
         class="page-section"
         id="projects"
-        aria-label="Projects"
+        aria-labelledby="projects-title"
         tabindex="-1"
-      ></section>
+      >
+        <div class="projects-shell">
+          <header class="projects-header">
+            <p class="projects-eyebrow">Selected work / 01—04</p>
+            <h2 id="projects-title">Projects</h2>
+          </header>
+
+          <div class="projects-showcase" data-projects-showcase>
+            <div
+              class="projects-preview"
+              role="img"
+              aria-label="Ember and Olive project preview"
+              data-project-preview
+            >
+              <div class="projects-preview__frame">
+                <div class="projects-preview__bar" aria-hidden="true">
+                  <span class="projects-preview__dot projects-preview__dot--close"></span>
+                  <span class="projects-preview__dot projects-preview__dot--minimize"></span>
+                  <span class="projects-preview__dot projects-preview__dot--maximize"></span>
+                  <span class="projects-preview__address"></span>
+                </div>
+                <img
+                  src="./assets/project-screenshots/resturent-page.png"
+                  alt="Ember and Olive restaurant website"
+                  data-project-image
+                />
+              </div>
+            </div>
+
+            <div class="projects-index" role="list">
+              <article
+                class="project-item is-active"
+                role="listitem"
+                data-project
+                data-title="Restaurant Page"
+                data-image="./assets/project-screenshots/resturent-page.png"
+                data-alt="Ember and Olive restaurant website"
+              >
+                <button class="project-item__trigger" type="button" aria-pressed="true">
+                  <span class="project-item__number">01</span>
+                  <span class="project-item__body">
+                    <span class="project-item__heading">Ember &amp; Olive</span>
+                    <span class="project-item__description">
+                      An immersive restaurant experience built around warm
+                      storytelling, menus, and memorable fire-inspired visuals.
+                    </span>
+                    <span class="project-item__meta">
+                      <span>JavaScript</span>
+                      <span>Responsive UI</span>
+                    </span>
+                  </span>
+                </button>
+                <span class="project-item__links">
+                  <a href="https://maqboolwebdev-stack.github.io/Restaurant-Page/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                  <a href="https://github.com/maqboolwebdev-stack/Restaurant-Page" target="_blank" rel="noopener noreferrer">Source</a>
+                </span>
+              </article>
+
+              <article
+                class="project-item"
+                role="listitem"
+                data-project
+                data-title="To-Do"
+                data-image="./assets/project-screenshots/to-do.png"
+                data-alt="Dark task manager interface with project categories"
+              >
+                <button class="project-item__trigger" type="button" aria-pressed="false">
+                  <span class="project-item__number">02</span>
+                  <span class="project-item__body">
+                    <span class="project-item__heading">Focus Tasker</span>
+                    <span class="project-item__description">
+                      Organize projects, set priorities, and track deadlines
+                      with a fast, focused task management interface.
+                    </span>
+                    <span class="project-item__meta">
+                      <span>JavaScript</span>
+                      <span>CSS</span>
+                    </span>
+                  </span>
+                </button>
+                <span class="project-item__links">
+                  <a href="https://maqboolwebdev-stack.github.io/To-Do/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                  <a href="https://github.com/maqboolwebdev-stack/To-Do" target="_blank" rel="noopener noreferrer">Source</a>
+                </span>
+              </article>
+
+              <article
+                class="project-item"
+                role="listitem"
+                data-project
+                data-title="Homepage"
+                data-image="./assets/project-screenshots/Homepage.png"
+                data-alt="Homepage dashboard and portfolio interface"
+              >
+                <button class="project-item__trigger" type="button" aria-pressed="false">
+                  <span class="project-item__number">03</span>
+                  <span class="project-item__body">
+                    <span class="project-item__heading">Personal Hub</span>
+                    <span class="project-item__description">
+                      A polished portfolio dashboard that brings projects,
+                      profile, and social links into one clear workspace.
+                    </span>
+                    <span class="project-item__meta">
+                      <span>HTML</span>
+                      <span>CSS</span>
+                    </span>
+                  </span>
+                </button>
+                <span class="project-item__links">
+                  <a href="https://maqboolwebdev-stack.github.io/Homepage/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                  <a href="https://github.com/maqboolwebdev-stack/Homepage" target="_blank" rel="noopener noreferrer">Source</a>
+                </span>
+              </article>
+
+              <article
+                class="project-item"
+                role="listitem"
+                data-project
+                data-title="Weather App"
+                data-image="./assets/project-screenshots/weather.png"
+                data-alt="Weather dashboard for London with five-day forecast"
+              >
+                <button class="project-item__trigger" type="button" aria-pressed="false">
+                  <span class="project-item__number">04</span>
+                  <span class="project-item__body">
+                    <span class="project-item__heading">Sky Forecast</span>
+                    <span class="project-item__description">
+                      Search any city for live conditions, atmospheric metrics,
+                      and a concise five-day forecast in one glance.
+                    </span>
+                    <span class="project-item__meta">
+                      <span>API</span>
+                      <span>JavaScript</span>
+                    </span>
+                  </span>
+                </button>
+                <span class="project-item__links">
+                  <a href="https://maqboolwebdev-stack.github.io/Weather-App/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                  <a href="https://github.com/maqboolwebdev-stack/Weather-App" target="_blank" rel="noopener noreferrer">Source</a>
+                </span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
       <section
         class="page-section"
         id="contact"

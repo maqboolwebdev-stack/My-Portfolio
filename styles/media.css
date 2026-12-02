@@ -74,4 +74,50 @@
   .about-panel--approach {
     grid-column: 1 / -1;
   }
+
+  #projects {
+    width: calc(100% - 28px);
+  }
+
+  .projects-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-preview {
+    position: relative;
+    top: auto;
+  }
+
+  .projects-preview__frame img {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .projects-header {
+    align-items: end;
+  }
+
+  .projects-eyebrow {
+    max-width: 90px;
+  }
+
+  .project-item__trigger {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding-right: 0;
+  }
+
+  .project-item__source {
+    display: none;
+  }
+
+  .project-item__links {
+    position: static;
+    grid-column: 2;
+    margin: -4px 0 0 34px;
+  }
+
+  .projects-preview__frame {
+    transform: none;
+  }
 }
