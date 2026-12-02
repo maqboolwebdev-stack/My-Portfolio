@@ -779,7 +779,7 @@ body {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(940px, calc(100% - 80px));
+  width: min(var(--content-width), calc(100% - 48px));
   min-height: 360px;
   align-items: center;
   padding-top: 40px;
@@ -793,10 +793,11 @@ body {
   left: 53%;
   width: 420px;
   height: auto;
-  opacity: 0.5;
   filter: brightness(1.4) saturate(1.1);
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(8deg);
+  transform-origin: right bottom;
+
 }
 
 .hero-content__copy {
@@ -805,23 +806,29 @@ body {
 }
 
 .hero-content__title {
-  margin: 0 0 20px;
+  max-width: 700px;
+  margin: 0 0 14px;
   color: var(--color-ink);
-  font-family: var(--satoshi);
-  font-size: clamp(3.75rem, 5.8vw, 5.25rem);
+  font-family: var(--display-font);
+  font-size: clamp(4.5rem, 8.8vw, 8.8rem);
   font-weight: 700;
-  letter-spacing: 0.025em;
-  line-height: 1.02;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.hero-content__title span {
+  display: block;
 }
 
 .hero-content__subtitle {
   margin: 0 0 20px;
-  color: var(--color-muted);
-  font-family: 'Inter', sans-serif;
+  color: var(--color-about-strong);
+  font-weight: 700;
+  font-family: var(--satoshi);
   font-size: 1.2rem;
-  font-style: italic;
   letter-spacing: 0.01em;
-  font-weight: 300;
+  text-transform: uppercase;
 }
 
 .hero-content__cta {
