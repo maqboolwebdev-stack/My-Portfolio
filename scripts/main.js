@@ -9,4 +9,4 @@ initIconToggle();
 initScrollHeader();
 initSocialSound();
 initTabTitle();
-void initMatterBackground();
+// void initMatterBackground();
