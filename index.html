@@ -647,47 +647,123 @@
       <section
         class="page-section"
         id="contact"
-        aria-label="Contact"
+        aria-labelledby="contact-title"
         tabindex="-1"
       >
-        <form class="contact-form" id="contact-form">
-          <input
-            type="hidden"
-            name="access_key"
-            value="7f0984fb-aa07-43ac-8c9b-bc94b2fea735"
-          >
-          <div class="contact-form__field">
-            <label for="contact-name">Name</label>
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-            >
+        <div class="contact-section__inner">
+          <h2 class="contact-section__heading" id="contact-title">
+            <span>Let's connect</span>
+          </h2>
+          <div class="contact-section__content">
+            <div class="contact-section__visual">
+              <img
+                class="contact-section__illustration"
+                src="./assets/icons/contact.svg"
+                alt=""
+                aria-hidden="true"
+              >
+            </div>
+            <form class="contact-form" id="contact-form">
+              <input
+                type="hidden"
+                name="access_key"
+                value="7f0984fb-aa07-43ac-8c9b-bc94b2fea735"
+              >
+              <div class="contact-form__field">
+                <label for="contact-name">
+                  <svg
+                    class="contact-form__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20v-1.5a7 7 0 0 1 14 0V20"></path>
+                  </svg>
+                  <span>Name</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+              <div class="contact-form__field">
+                <label for="contact-email">
+                  <svg
+                    class="contact-form__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect x="3.5" y="5" width="17" height="14" rx="2"></rect>
+                    <path d="m4.5 7 7.5 6 7.5-6"></path>
+                  </svg>
+                  <span>Email</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+              <div class="contact-form__field">
+                <label for="contact-message">
+                  <svg
+                    class="contact-form__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5a7.5 7.5 0 1 1 15 0Z"></path>
+                    <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"></path>
+                  </svg>
+                  <span>Message</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                ></textarea>
+              </div>
+              <button class="contact-form__submit" type="submit">
+                <svg
+                  class="contact-form__submit-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m21 3-7.2 18-3.9-7.9L2 9.2 21 3Z"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  ></path>
+                  <path
+                    d="m10 13 5-5"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.8"
+                  ></path>
+                </svg>
+                <span class="contact-form__submit-label" data-submit-label>
+                  Send Message
+                </span>
+              </button>
+              <p
+                class="contact-form__status"
+                id="contact-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
           </div>
-          <div class="contact-form__field">
-            <label for="contact-email">Email</label>
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-            >
-          </div>
-          <div class="contact-form__field">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" required></textarea>
-          </div>
-          <button type="submit">Submit</button>
-          <p
-            class="contact-form__status"
-            id="contact-status"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </form>
+        </div>
       </section>
     </main>
 

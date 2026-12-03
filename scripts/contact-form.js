@@ -1,23 +1,25 @@
 export const contactForm = () => {
   const form = document.querySelector("#contact-form");
   const submitButton = form?.querySelector('button[type="submit"]');
+  const submitLabel = submitButton?.querySelector("[data-submit-label]");
   const status = document.querySelector("#contact-status");
 
   if (
     !(form instanceof HTMLFormElement) ||
     !(submitButton instanceof HTMLButtonElement) ||
+    !(submitLabel instanceof HTMLElement) ||
     !(status instanceof HTMLElement)
   ) {
     return;
   }
 
-  const originalButtonText = submitButton.textContent;
+  const originalButtonText = submitLabel.textContent;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.textContent = "";
     submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
+    submitLabel.textContent = "Sending...";
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -39,7 +41,7 @@ export const contactForm = () => {
           : "Something went wrong. Please try again.";
     } finally {
       submitButton.disabled = false;
-      submitButton.textContent = originalButtonText;
+      submitLabel.textContent = originalButtonText;
     }
   });
 };
