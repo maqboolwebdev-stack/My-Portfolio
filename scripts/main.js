@@ -6,6 +6,7 @@ import { socialSound } from "./social-sound.js";
 import { tabTitle } from "./tab-title.js";
 import { projectsShowcase } from "./projects.js";
 import { contactForm } from "./contact-form.js";
+import { animatedString } from "./animated-string.js";
 
 iconToggle();
 scrollHeader();
@@ -13,4 +14,5 @@ socialSound();
 tabTitle();
 projectsShowcase();
 contactForm();
+animatedString();
 void initMatterBackground();
