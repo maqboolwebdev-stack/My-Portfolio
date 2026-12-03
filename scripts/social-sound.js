@@ -2,7 +2,7 @@ const SOUND_START_SECONDS = 0.02;
 const SOUND_END_SECONDS = 0.58;
 const SOUND_VOLUME = 0.1;
 
-export const initSocialSound = () => {
+export const socialSound = () => {
   const socialLinks = document.querySelectorAll(".hero-socials__link");
 
   if (socialLinks.length === 0) {

@@ -1,7 +1,7 @@
 const HEADER_REVEAL_DELAY = 260;
 const HEADER_GLOW_DURATION = 900;
 
-export const initScrollHeader = () => {
+export const scrollHeader = () => {
   const header = document.querySelector(".site-header");
 
   if (!(header instanceof HTMLElement)) {

@@ -1,4 +1,4 @@
-export const initTabTitle = () => {
+export const tabTitle = () => {
   const pageTitle = document.title;
   const inactiveTitle = "Be sure to checkout this before closing the internet :P";
 

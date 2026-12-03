@@ -1,4 +1,4 @@
-export const initIconToggle = () => {
+export const iconToggle = () => {
   const THEME_STORAGE_KEY = 'portfolio-theme';
   const iconToggle = document.querySelector('[data-icon-toggle]');
   const sunIcon = iconToggle?.querySelector('.icon-toggle__symbol--sun');

@@ -1,4 +1,4 @@
-export const initProjectsShowcase = () => {
+export const projectsShowcase = () => {
   const showcase = document.querySelector('[data-projects-showcase]');
   const preview = showcase?.querySelector('[data-project-preview]');
   const image = showcase?.querySelector('[data-project-image]');

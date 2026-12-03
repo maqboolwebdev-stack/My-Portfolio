@@ -1,14 +1,16 @@
 // Initialize page features from one module entry point.
-import { initIconToggle } from "./icon-toggle.js";
-import { initMatterBackground } from "./matters.js";
-import { initScrollHeader } from "./scroll-header.js";
-import { initSocialSound } from "./social-sound.js";
-import { initTabTitle } from "./tab-title.js";
-import { initProjectsShowcase } from "./projects.js";
+import { iconToggle } from "./icon-toggle.js";
+import { matterBackground } from "./matters.js";
+import { scrollHeader } from "./scroll-header.js";
+import { socialSound } from "./social-sound.js";
+import { tabTitle } from "./tab-title.js";
+import { projectsShowcase } from "./projects.js";
+import { contactForm } from "./contact-form.js";
 
-initIconToggle();
-initScrollHeader();
-initSocialSound();
-initTabTitle();
-initProjectsShowcase();
-void initMatterBackground();
+iconToggle();
+scrollHeader();
+socialSound();
+tabTitle();
+projectsShowcase();
+contactForm();
+void matterBackground();

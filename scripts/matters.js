@@ -1,4 +1,4 @@
-const initializeMatterBackground = async () => {
+const matterBackground = async () => {
   const canvasHost = document.getElementById("wrapper-canvas");
 
   if (!canvasHost) throw new Error("Matter.js canvas container was not found.");
