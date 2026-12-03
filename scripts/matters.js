@@ -1,4 +1,4 @@
-const matterBackground = async () => {
+const createMatterBackground = async () => {
   const canvasHost = document.getElementById("wrapper-canvas");
 
   if (!canvasHost) throw new Error("Matter.js canvas container was not found.");
@@ -281,9 +281,9 @@ const matterBackground = async () => {
 export const initMatterBackground = () => {
   let initialization;
   const initializeWhenWide = () => {
-  if (window.innerWidth > 768 && !initialization) {
-    initialization = initializeMatterBackground();
-  }
+    if (window.innerWidth > 768 && !initialization) {
+      initialization = createMatterBackground();
+    }
   };
 
   window.addEventListener("resize", initializeWhenWide, { passive: true });
