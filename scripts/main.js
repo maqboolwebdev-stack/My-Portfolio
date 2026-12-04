@@ -7,6 +7,7 @@ import { tabTitle } from "./tab-title.js";
 import { projectsShowcase } from "./projects.js";
 import { contactForm } from "./contact-form.js";
 import { animatedString } from "./animated-string.js";
+import { enableCleanAnchorScroll } from './tab-history.js';
 
 iconToggle();
 scrollHeader();
@@ -15,4 +16,5 @@ tabTitle();
 projectsShowcase();
 contactForm();
 animatedString();
+enableCleanAnchorScroll();
 void initMatterBackground();
