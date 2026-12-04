@@ -1059,6 +1059,7 @@ body {
 }
 
 #contact {
+  position: relative;
   display: grid;
   align-items: center;
   isolation: isolate;
@@ -1072,9 +1073,10 @@ body {
 
 .contact-section__title {
   position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
-  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+  margin-bottom: clamp(5.5rem, 5vh, 6rem);
 }
 
 .contact-section__heading {
@@ -1086,27 +1088,27 @@ body {
 }
 
 .contact-section__heading span {
-  padding: 0.55rem 1.15rem;
-  border: 1.5px solid var(--color-accent);
-  border-radius: 8px;
-  box-shadow: 0 8px 20px var(--color-header-shadow);
+  padding-bottom: .1rem;
   color: var(--color-accent);
   font-family: var(--display-font);
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: .85;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  text-shadow:
+  rgba(255, 255, 255, 0.542) 1px 1px 0px,
+  rgba(15, 23, 42, 0.163) 3px 5px 12px;
 }
 
 .string-wrapper {
   position: absolute;
-  z-index: 2;
-  top: 100%;
-  left: 50%;
-  width: min(100%, 1000px);
-  height: 200px;
-  transform: translate(-50%, -50%);
+  z-index: 0;
+  inset: 0;
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
   color: var(--color-accent);
-  cursor: pointer;
+  pointer-events: none;
 }
 
 .string-wrapper svg {
@@ -1116,9 +1118,13 @@ body {
   overflow: visible;
 }
 
+#string-path {
+  pointer-events: none;
+}
+
 .contact-section__content {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
@@ -1720,6 +1726,10 @@ body {
 @media (max-width: 560px) {
   #contact {
     padding-inline: 20px;
+  }
+
+  .string-wrapper {
+    width: min(var(--content-width), calc(100% - 40px));
   }
 
   .contact-section__title {
