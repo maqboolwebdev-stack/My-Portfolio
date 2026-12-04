@@ -801,6 +801,10 @@ body {
   letter-spacing: -0.055em;
   line-height: 0.85;
   text-transform: uppercase;
+}
+
+.projects-header h2,
+.contact-form__success-message {
   text-shadow:
     1px 1px 0 rgb(255 255 255 / 78%),
     3px 5px 12px rgb(15 23 42 / 20%);
@@ -1385,6 +1389,140 @@ body {
 
 .contact-form__status:empty {
   display: none;
+}
+
+.contact-form__success {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 10px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.contact-form.is-success .contact-form__success {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.contact-form__success-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  opacity: 0;
+  transition:
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+.contact-form__success-layer--top {
+  z-index: 2;
+  top: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-about-strong)
+  );
+  transform: translateY(-105%);
+}
+
+.contact-form__success-layer--bottom {
+  z-index: 1;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-about-strong),
+    var(--color-accent)
+  );
+  transform: translateY(105%);
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+  .contact-form__success-layer--top {
+    background: linear-gradient(
+      135deg,
+      var(--color-accent),
+      color-mix(in srgb, var(--color-accent) 50%, var(--color-about-strong))
+    );
+  }
+
+  .contact-form__success-layer--bottom {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 50%, var(--color-about-strong)),
+      var(--color-about-strong)
+    );
+  }
+}
+
+.contact-form__success-message {
+  position: relative;
+  z-index: 3;
+  width: min(30ch, calc(100% - 32px));
+  margin: 0;
+  color: var(--color-page-background);
+  font-family: var(--display-font);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 880ms;
+}
+
+.contact-form.is-success .contact-form__success-layer--top,
+.contact-form.is-success .contact-form__success-layer--bottom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-form.is-success .contact-form__success-layer--bottom {
+  transition-delay: 120ms;
+}
+
+.contact-form.is-success .contact-form__success-message {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.contact-form.is-reversing .contact-form__success-layer--top {
+  opacity: 0;
+  transform: translateY(-105%);
+  transition-delay: 120ms;
+}
+
+.contact-form.is-reversing .contact-form__success-layer--bottom {
+  opacity: 0;
+  transform: translateY(105%);
+  transition-delay: 0ms;
+}
+
+.contact-form.is-reversing .contact-form__success-message {
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition-delay: 0ms;
+}
+
+.contact-form.is-covered > .contact-form__field,
+.contact-form.is-covered > .contact-form__submit,
+.contact-form.is-covered > .contact-form__status {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__success-layer,
+  .contact-form__success-message {
+    transition-delay: 0ms !important;
+  }
 }
 
 #wrapper-canvas {
