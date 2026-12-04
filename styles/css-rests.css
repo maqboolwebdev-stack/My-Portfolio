@@ -70,3 +70,15 @@ p {
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
+
+/* Firefox (especially for old versions)
+::-moz-selection {
+  color: #c2400c;
+  background-color: rgba(0, 4, 255, 0.35);
+}
+
+/* Chrome, Safari, Edge, Opera and modern browsers */
+::selection {
+  color: #c2400c;
+  background-color: rgba(0, 4, 255, 0.35);
+}
