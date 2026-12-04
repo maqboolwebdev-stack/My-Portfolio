@@ -37,14 +37,14 @@
   --color-hero-gradient-end: #eaf1fb;
   --color-canvas-background: #f3f7fd;
   --theme-transition-duration: 600ms;
-  --particle-pink: rgb(199 120 130 / 12%);
-  --particle-pink-stroke: rgb(178 105 116 / 15%);
-  --particle-blue: rgb(96 122 168 / 10%);
-  --particle-blue-stroke: rgb(82 107 151 / 14%);
-  --particle-gray: rgb(148 165 188 / 3%);
-  --particle-gray-stroke: rgb(140 155 177 / 5%);
-  --particle-outline: rgb(117 136 163 / 1%);
-  --particle-outline-stroke: rgb(117 136 163 / 3%);
+  --particle-pink: rgba(178, 105, 116, 0.06);
+  --particle-pink-stroke: rgba(178, 105, 116, 0.09);
+  --particle-blue: rgba(117, 136, 169, 0.09);
+  --particle-blue-stroke: rgba(117, 136, 169, 0.12);
+  --particle-gray: rgba(148, 165, 188, 0.05);
+  --particle-gray-stroke: rgba(148, 165, 188, 0.07);
+  --particle-outline: rgba(215, 219, 241, 0.26);
+  --particle-outline-stroke: rgba(180, 186, 205, 0.1);
   --color-attractor-background: #dce6f4;
   --color-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 12px 24px -4px rgba(0, 0, 0, 0.06);
@@ -86,15 +86,15 @@
   --color-hero-gradient-start: #1b2230;
   --color-hero-gradient-end: #11151d;
   --color-canvas-background: #11151d;
-  --particle-pink: rgb(191 127 139 / 9%);
-  --particle-pink-stroke: rgb(167 108 121 / 13%);
-  --particle-blue: rgb(117 139 179 / 10%);
-  --particle-blue-stroke: rgb(98 121 163 / 14%);
-  --particle-gray: rgb(168 183 206 / 3%);
-  --particle-gray-stroke: rgb(150 169 196 / 5%);
-  --particle-outline: rgb(222 230 243 / 1%);
-  --particle-outline-stroke: rgb(194 210 232 / 3%);
-  --color-attractor-background: #1b2230;
+  --particle-pink: rgba(191, 127, 139, 0.1);
+  --particle-pink-stroke: rgba(191, 127, 139, 0.15);
+  --particle-blue: rgba(117, 139, 179, 0.12);
+  --particle-blue-stroke: rgba(117, 139, 179, 0.17);
+  --particle-gray: rgba(168, 183, 206, 0.06);
+  --particle-gray-stroke: rgba(168, 183, 206, 0.09);
+  --particle-outline: rgba(225, 228, 238, 0.2);
+  --particle-outline-stroke: rgba(225, 228, 238, 0.1);
+  --color-attractor-background: #000000;
   --color-shadow:
     0 12px 32px -4px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);

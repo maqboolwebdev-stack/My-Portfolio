@@ -1,5 +1,4 @@
 @import url('./variables.css');
-@import url('./media.css');
 
 body {
   min-width: 320px;
@@ -1693,51 +1692,6 @@ body {
 
   68% {
     transform: rotate(-2deg) scale(0.96);
-  }
-}
-
-@media (max-width: 768px) {
-  .contact-section__content {
-    position: relative;
-    display: block;
-  }
-
-  .contact-section__visual {
-    position: absolute;
-    z-index: 0;
-    top: 50%;
-    left: 50%;
-    width: min(100%, 380px);
-    opacity: 0.6;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-  }
-
-  :root[data-theme='dark'] .contact-section__visual {
-    opacity: 0.6;
-  }
-
-  .contact-form {
-    position: relative;
-    z-index: 1;
-  }
-}
-
-@media (max-width: 560px) {
-  #contact {
-    padding-inline: 20px;
-  }
-
-  .string-wrapper {
-    width: min(var(--content-width), calc(100% - 40px));
-  }
-
-  .contact-section__title {
-    margin-bottom: 2rem;
-  }
-
-  .contact-section__visual {
-    width: min(100%, 340px);
   }
 }
 

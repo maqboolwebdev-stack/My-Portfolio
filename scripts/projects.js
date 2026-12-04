@@ -14,7 +14,62 @@ export const projectsShowcase = () => {
   }
 
   const imageCache = new Map();
+  const compactLayout = window.matchMedia('(max-width: 900px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeProject = null;
+  const layoutAnimations = new WeakMap();
+
+  const captureCompactLayout = () => {
+    const positions = new Map([[preview, preview.getBoundingClientRect()]]);
+
+    for (const project of projects) {
+      const trigger = project.querySelector('.project-item__trigger');
+      if (trigger) {
+        positions.set(trigger, trigger.getBoundingClientRect());
+      }
+    }
+
+    return positions;
+  };
+
+  const animateCompactLayout = (previousPositions) => {
+    if (reducedMotion.matches) return;
+
+    for (const [element, previousPosition] of previousPositions) {
+      const currentPosition = element.getBoundingClientRect();
+      const offsetY = previousPosition.top - currentPosition.top;
+      if (Math.abs(offsetY) < 1 || typeof element.animate !== 'function') {
+        continue;
+      }
+
+      layoutAnimations.get(element)?.cancel();
+      const animation = element.animate(
+        [
+          { transform: `translate3d(0, ${offsetY}px, 0)` },
+          { transform: 'translate3d(0, 0, 0)' },
+        ],
+        {
+          duration: 520,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        },
+      );
+      layoutAnimations.set(element, animation);
+      animation.addEventListener(
+        'finish',
+        () => layoutAnimations.delete(element),
+        { once: true },
+      );
+    }
+  };
+
+  const placePreview = () => {
+    const parent =
+      compactLayout.matches && activeProject ? activeProject : showcase;
+
+    if (preview.parentElement !== parent) {
+      parent.prepend(preview);
+    }
+  };
 
   const cacheImage = (source) => {
     const existingCache = imageCache.get(source);
@@ -74,9 +129,14 @@ export const projectsShowcase = () => {
     window.setTimeout(() => preview.classList.remove('is-changing'), 320);
   };
 
-  const activateProject = (project) => {
+  const activateProject = (project, revealProject = false) => {
     const nextImage = project.dataset.image;
     if (!nextImage) return;
+
+    const previousPositions =
+      compactLayout.matches && project !== activeProject
+        ? captureCompactLayout()
+        : null;
 
     for (const item of projects) {
       const isActive = item === project;
@@ -87,6 +147,24 @@ export const projectsShowcase = () => {
     }
 
     activeProject = project;
+    placePreview();
+
+    if (previousPositions) {
+      animateCompactLayout(previousPositions);
+
+      const projectPosition = project.getBoundingClientRect();
+      if (
+        revealProject &&
+        (projectPosition.top < 88 ||
+          projectPosition.bottom > window.innerHeight - 16)
+      ) {
+        project.scrollIntoView({
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      }
+    }
+
     if (nextImage === image.getAttribute('src')) {
       preview.classList.remove('is-loading');
       preview.setAttribute('aria-busy', 'false');
@@ -117,10 +195,27 @@ export const projectsShowcase = () => {
     );
   };
 
+  activeProject =
+    Array.from(projects).find((project) =>
+      project.classList.contains('is-active'),
+    ) ??
+    projects[0] ??
+    null;
+  placePreview();
+  compactLayout.addEventListener('change', placePreview);
+
   for (const project of projects) {
     const trigger = project.querySelector('.project-item__trigger');
-    project.addEventListener('mouseenter', () => activateProject(project));
-    trigger?.addEventListener('focus', () => activateProject(project));
-    trigger?.addEventListener('click', () => activateProject(project));
+    project.addEventListener('mouseenter', () => {
+      if (!compactLayout.matches) {
+        activateProject(project);
+      }
+    });
+    trigger?.addEventListener('focus', () => {
+      if (!compactLayout.matches) {
+        activateProject(project);
+      }
+    });
+    trigger?.addEventListener('click', () => activateProject(project, true));
   }
 };

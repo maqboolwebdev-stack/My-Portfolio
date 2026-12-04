@@ -1,5 +1,6 @@
 const HEADER_REVEAL_DELAY = 260;
 const HEADER_GLOW_DURATION = 900;
+const desktopHeader = window.matchMedia("(min-width: 769px)");
 
 export const scrollHeader = () => {
   const header = document.querySelector(".site-header");
@@ -15,6 +16,8 @@ export const scrollHeader = () => {
   let glowTimeout;
 
   const playArrivalGlow = () => {
+    if (!desktopHeader.matches) return;
+
     delete header.dataset.arriving;
     window.clearTimeout(glowTimeout);
 
@@ -68,12 +71,40 @@ export const scrollHeader = () => {
     revealHeader();
   };
 
-  window.addEventListener("scroll", followPageScroll, { passive: true });
+  const enableScrollHeader = () => {
+    lastScrollY = window.scrollY;
+    isPinned = lastScrollY === 0;
+    hasRevealedSinceTop = false;
+    window.addEventListener("scroll", followPageScroll, { passive: true });
 
-  if (window.scrollY > 0) {
-    isPinned = false;
-    header.dataset.scrollMoving = "true";
-    header.style.setProperty("--header-scroll-offset", `${-window.scrollY}px`);
-    revealHeader();
-  }
+    if (window.scrollY > 0) {
+      isPinned = false;
+      header.dataset.scrollMoving = "true";
+      header.style.setProperty(
+        "--header-scroll-offset",
+        `${-window.scrollY}px`,
+      );
+      revealHeader();
+    }
+  };
+
+  const disableScrollHeader = () => {
+    window.removeEventListener("scroll", followPageScroll);
+    window.clearTimeout(revealTimeout);
+    window.clearTimeout(glowTimeout);
+    header.style.removeProperty("--header-scroll-offset");
+    delete header.dataset.scrollMoving;
+    delete header.dataset.arriving;
+  };
+
+  const updateScrollHeader = () => {
+    if (desktopHeader.matches) {
+      enableScrollHeader();
+    } else {
+      disableScrollHeader();
+    }
+  };
+
+  desktopHeader.addEventListener("change", updateScrollHeader);
+  updateScrollHeader();
 };
