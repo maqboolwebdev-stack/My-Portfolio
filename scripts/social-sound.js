@@ -14,6 +14,7 @@ export const socialSound = () => {
   );
   sound.preload = "auto";
   sound.volume = SOUND_VOLUME;
+  sound.load();
 
   let stopTimeout;
   const playSound = () => {
@@ -21,14 +22,19 @@ export const socialSound = () => {
     sound.pause();
     sound.currentTime = SOUND_START_SECONDS;
 
-    void sound.play().catch((error) => {
-      console.warn("Could not play the social hover sound.", error);
-    });
-
-    stopTimeout = window.setTimeout(
-      () => sound.pause(),
-      (SOUND_END_SECONDS - SOUND_START_SECONDS) * 1000,
-    );
+    void sound
+      .play()
+      .then(() => {
+        stopTimeout = window.setTimeout(
+          () => sound.pause(),
+          Math.max(0, (SOUND_END_SECONDS - sound.currentTime) * 1000),
+        );
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          console.warn("Could not play the social hover sound.", error);
+        }
+      });
   };
 
   socialLinks.forEach((link) => {
