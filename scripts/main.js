@@ -9,6 +9,7 @@ import { contactForm } from "./contact-form.js";
 import { animatedString } from "./animated-string.js";
 import { enableCleanAnchorScroll } from './tab-history.js';
 import { premiumScroll } from './premium-scrolling.js';
+import { cursorFollower } from './curser-follower.js';
 
 iconToggle();
 scrollHeader();
@@ -19,4 +20,5 @@ contactForm();
 animatedString();
 enableCleanAnchorScroll();
 premiumScroll();
+cursorFollower();
 void initMatterBackground();

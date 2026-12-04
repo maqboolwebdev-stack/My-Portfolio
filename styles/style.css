@@ -1867,3 +1867,19 @@ body {
   font-weight: 600;
   text-align: center;
 }
+
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--color-about-strong);
+  background-color: var(--color-about-strong);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
