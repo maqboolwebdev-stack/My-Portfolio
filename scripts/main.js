@@ -8,6 +8,7 @@ import { projectsShowcase } from "./projects.js";
 import { contactForm } from "./contact-form.js";
 import { animatedString } from "./animated-string.js";
 import { enableCleanAnchorScroll } from './tab-history.js';
+import { premiumScroll } from './premium-scrolling.js';
 
 iconToggle();
 scrollHeader();
@@ -17,4 +18,5 @@ projectsShowcase();
 contactForm();
 animatedString();
 enableCleanAnchorScroll();
+premiumScroll();
 void initMatterBackground();
