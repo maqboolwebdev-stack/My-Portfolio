@@ -10,6 +10,7 @@ import { animatedString } from "./animated-string.js";
 import { enableCleanAnchorScroll } from './tab-history.js';
 import { premiumScroll } from './premium-scrolling.js';
 import { cursorFollower } from './curser-follower.js';
+import { prettyPrint } from './pretty-print.js';
 
 iconToggle();
 scrollHeader();
@@ -21,4 +22,5 @@ animatedString();
 enableCleanAnchorScroll();
 premiumScroll();
 cursorFollower();
+prettyPrint();
 void initMatterBackground();
