@@ -893,6 +893,18 @@ body {
   object-fit: cover;
   object-position: top center;
   background: var(--color-control-background);
+  transition:
+    opacity 240ms ease,
+    filter 240ms ease;
+}
+
+.projects-preview.is-loading .projects-preview__frame img {
+  opacity: 0.76;
+  filter: blur(2px);
+}
+
+.projects-preview__frame img.is-fading {
+  opacity: 0;
 }
 
 .projects-index {

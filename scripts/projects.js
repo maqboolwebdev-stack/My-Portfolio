@@ -13,9 +13,70 @@ export const projectsShowcase = () => {
     return;
   }
 
+  const imageCache = new Map();
+  let activeProject = null;
+
+  const cacheImage = (source) => {
+    const existingCache = imageCache.get(source);
+    if (existingCache) return existingCache;
+
+    const preloadedImage = new Image();
+    let cachedImage;
+    const promise = new Promise((resolve, reject) => {
+      preloadedImage.addEventListener(
+        'load',
+        () => {
+          cachedImage.loaded = true;
+          resolve(preloadedImage);
+        },
+        { once: true },
+      );
+      preloadedImage.addEventListener(
+        'error',
+        () => reject(new Error(`Unable to load project image: ${source}`)),
+        { once: true },
+      );
+    });
+
+    cachedImage = { image: preloadedImage, promise, loaded: false };
+    imageCache.set(source, cachedImage);
+    preloadedImage.src = source;
+
+    return cachedImage;
+  };
+
+  const preloadImages = () => {
+    const sources = new Set(
+      Array.from(projects, (project) => project.dataset.image).filter(Boolean),
+    );
+
+    for (const source of sources) {
+      cacheImage(source).promise.catch((error) => console.error(error));
+    }
+  };
+
+  window.addEventListener('load', preloadImages, { once: true });
+
+  const showProjectImage = (project, source) => {
+    preview.classList.remove('is-loading');
+    preview.setAttribute('aria-busy', 'false');
+    preview.classList.add('is-changing');
+    image.classList.add('is-fading');
+    image.src = source;
+    image.alt = project.dataset.alt ?? '';
+    preview.setAttribute(
+      'aria-label',
+      `${project.dataset.title ?? 'Project'} preview`,
+    );
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => image.classList.remove('is-fading'));
+    });
+    window.setTimeout(() => preview.classList.remove('is-changing'), 320);
+  };
+
   const activateProject = (project) => {
     const nextImage = project.dataset.image;
-    if (!nextImage || nextImage === image.getAttribute('src')) return;
+    if (!nextImage) return;
 
     for (const item of projects) {
       const isActive = item === project;
@@ -25,21 +86,35 @@ export const projectsShowcase = () => {
         ?.setAttribute('aria-pressed', String(isActive));
     }
 
-    preview.classList.add('is-changing');
-    image.animate(
-      [
-        { opacity: 0.18, transform: 'translateY(18px) scale(0.992)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
-      ],
-      { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    activeProject = project;
+    if (nextImage === image.getAttribute('src')) {
+      preview.classList.remove('is-loading');
+      preview.setAttribute('aria-busy', 'false');
+      return;
+    }
+
+    const cachedImage = cacheImage(nextImage);
+    if (cachedImage.loaded) {
+      showProjectImage(project, nextImage);
+      return;
+    }
+
+    preview.classList.add('is-loading');
+    preview.setAttribute('aria-busy', 'true');
+    cachedImage.promise.then(
+      () => {
+        if (activeProject === project) {
+          showProjectImage(project, nextImage);
+        }
+      },
+      (error) => {
+        if (activeProject === project) {
+          preview.classList.remove('is-loading');
+          preview.setAttribute('aria-busy', 'false');
+          console.error(error);
+        }
+      },
     );
-    image.src = nextImage;
-    image.alt = project.dataset.alt ?? '';
-    preview.setAttribute(
-      'aria-label',
-      `${project.dataset.title ?? 'Project'} preview`,
-    );
-    window.setTimeout(() => preview.classList.remove('is-changing'), 320);
   };
 
   for (const project of projects) {
