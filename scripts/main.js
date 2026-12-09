@@ -11,6 +11,7 @@ import { enableCleanAnchorScroll } from './tab-history.js';
 import { premiumScroll } from './premium-scrolling.js';
 import { cursorFollower } from './curser-follower.js';
 import { prettyPrint } from './pretty-print.js';
+import { aboutTooltip } from "./about-tooltip.js";
 
 iconToggle();
 scrollHeader();
@@ -23,4 +24,5 @@ enableCleanAnchorScroll();
 premiumScroll();
 cursorFollower();
 prettyPrint();
+aboutTooltip();
 void initMatterBackground();

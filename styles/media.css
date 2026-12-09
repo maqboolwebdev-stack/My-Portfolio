@@ -110,6 +110,28 @@
   #projects {
     width: calc(100% - 40px);
   }
+
+  .tooltip-text {
+    position: fixed;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    width: min(240px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    transform: none;
+  }
+
+  .tooltip-text::after {
+    left: var(--tooltip-arrow-left, 50%);
+  }
+
+  .tooltip-text.is-below::after {
+    top: auto;
+    bottom: 100%;
+  }
 }
 
 /* ===== max-width: 900px ===== */
@@ -344,13 +366,6 @@
 
   .contact-section__illustration {
     transform: scale(1);
-  }
-
-  .tooltip-text {
-    right: 0;
-    left: auto;
-    max-width: min(240px, calc(100vw - 32px));
-    transform: none;
   }
 }
 
