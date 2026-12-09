@@ -11,6 +11,10 @@ export const contactForm = () => {
     ".contact-form__field, .contact-form__submit",
   );
 
+  const nameInput = form?.querySelector("#contact-name");
+  const emailInput = form?.querySelector("#contact-email");
+  const messageInput = form?.querySelector("#contact-message");
+
   if (
     !(form instanceof HTMLFormElement) ||
     !(submitButton instanceof HTMLButtonElement) ||
@@ -21,6 +25,61 @@ export const contactForm = () => {
     !formControls
   ) {
     return;
+  }
+
+  const attachCustomValidation = (input, getMessage) => {
+    input.addEventListener("invalid", () => {
+      input.setCustomValidity("");
+      input.setCustomValidity(getMessage());
+    });
+
+    input.addEventListener("input", () => {
+      input.setCustomValidity("");
+    });
+  };
+
+  if (nameInput instanceof HTMLInputElement) {
+    attachCustomValidation(nameInput, () =>
+      nameInput.value.trim()
+        ? ""
+        : "Please tell us your lovely name! 😊",
+    );
+  }
+
+  if (emailInput instanceof HTMLInputElement) {
+    emailInput.pattern = "[^\\s@]+@[^\\s@]+\\.[^\\s@]+";
+
+    attachCustomValidation(emailInput, () => {
+      const email = emailInput.value.trim();
+      const atIndex = email.lastIndexOf("@");
+      const domain = email.slice(atIndex + 1);
+
+      if (emailInput.validity.valueMissing) {
+        return "Enter your email so I know where to reply, e.g. name@example.com.";
+      }
+      if (
+        emailInput.validity.patternMismatch &&
+        atIndex > 0 &&
+        !domain.includes(".")
+      ) {
+        return "Your address needs a dot after @. Use a domain like example.com, e.g. name@example.com.";
+      }
+      if (
+        emailInput.validity.typeMismatch ||
+        emailInput.validity.patternMismatch
+      ) {
+        return "Check the format: use one @, no spaces, and a domain like name@example.com.";
+      }
+      return "";
+    });
+  }
+
+  if (messageInput instanceof HTMLTextAreaElement) {
+    attachCustomValidation(messageInput, () =>
+      messageInput.value.trim()
+        ? ""
+        : "Don't be shy! Tell us what's on your mind. 💬",
+    );
   }
 
   const COVER_COMPLETE_MS = 880;
