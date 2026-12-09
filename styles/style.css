@@ -1020,7 +1020,7 @@ body {
   top: clamp(18px, 2.4vw, 28px);
   right: 0;
   display: flex;
-  gap: 10px;
+  gap: 1rem;
   align-items: center;
 }
 
