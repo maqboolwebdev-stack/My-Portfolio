@@ -5,6 +5,7 @@
 * {
   margin: 0;
   font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
